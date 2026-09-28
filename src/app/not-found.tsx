@@ -1,0 +1,2 @@
+import { ButtonLink } from "@/shared/components/ui/button";
+export default function NotFound() { return <div className="container-shell flex min-h-[38rem] flex-col items-center justify-center py-16 text-center"><p className="font-display text-[8rem] leading-none text-line">404</p><h1 className="font-display text-balance text-4xl">This page is offside.</h1><p className="mt-3 max-w-sm text-pretty text-sm leading-6 text-muted">The collection may have moved, or the link may no longer be available.</p><ButtonLink href="/" className="mt-6">Return home</ButtonLink></div>; }

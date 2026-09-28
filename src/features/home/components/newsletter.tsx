@@ -1,0 +1,11 @@
+"use client";
+
+import { useState } from "react";
+
+import { clubs, leagues } from "@/data/catalog";
+import { Button } from "@/shared/components/ui/button";
+
+export function Newsletter() {
+  const [submitted, setSubmitted] = useState(false);
+  return <section className="bg-accent"><div className="container-shell grid gap-8 py-14 md:grid-cols-[1fr_1.4fr] md:items-end md:py-20"><div><p className="mb-3 text-xs font-black">THE TEAM SHEET</p><h2 className="font-display text-balance text-4xl md:text-6xl">New drops, built around your game.</h2><p className="mt-4 max-w-xl text-pretty text-sm leading-6">Choose what matters to you. We’ll only send relevant releases, restocks and stories.</p></div>{submitted ? <div className="rounded-2xl bg-ink p-7 text-white"><p className="text-xl font-bold">You’re on the team sheet.</p><p className="mt-2 text-sm text-white/70">Check your inbox to confirm your preferences.</p></div> : <form onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }} className="grid gap-3 sm:grid-cols-2"><label className="sm:col-span-2"><span className="mb-2 block text-xs font-bold">Email address</span><input required type="email" placeholder="you@example.com" className="min-h-12 w-full rounded-full border border-ink bg-transparent px-5 placeholder:text-ink/55" /></label><label><span className="mb-2 block text-xs font-bold">Favourite club</span><select className="min-h-12 w-full rounded-full border border-ink bg-accent px-5"><option value="">Choose a club</option>{clubs.map((club) => <option key={club.id}>{club.name}</option>)}</select></label><label><span className="mb-2 block text-xs font-bold">Favourite league</span><select className="min-h-12 w-full rounded-full border border-ink bg-accent px-5"><option value="">Choose a league</option>{leagues.map((league) => <option key={league.id}>{league.name}</option>)}</select></label><fieldset className="flex flex-wrap gap-4 py-3 sm:col-span-2"><legend className="sr-only">Shopping preferences</legend>{["Men's", "Women's", "Kids"].map((label) => <label key={label} className="flex items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-ink" /> {label}</label>)}</fieldset><Button type="submit" size="lg" className="sm:col-span-2 sm:justify-self-start">Join the team sheet</Button></form>}</div></section>;
+}

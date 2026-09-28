@@ -1,0 +1,3 @@
+import { CatalogPage, type CatalogQuery } from "@/features/catalog/components/catalog-page";
+import { listCatalogProducts } from "@/server/repositories/catalog";
+export default async function KidsPage({ searchParams }: { searchParams: Promise<CatalogQuery> }) { const products = await listCatalogProducts(); return <CatalogPage title="Kids football" eyebrow="MINI KITS / SHIRTS / GIFTS" description="Club colours for young supporters, with age-based sizing and complete mini-kit options." items={products.filter((product) => product.audience === "Kids" || product.category === "Kids")} query={await searchParams} accent="#246b4c" />; }

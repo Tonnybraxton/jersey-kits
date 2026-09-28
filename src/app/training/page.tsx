@@ -1,0 +1,3 @@
+import { CatalogPage, type CatalogQuery } from "@/features/catalog/components/catalog-page";
+import { listCatalogProducts } from "@/server/repositories/catalog";
+export default async function TrainingPage({ searchParams }: { searchParams: Promise<CatalogQuery> }) { const products = await listCatalogProducts(); return <CatalogPage title="Training" eyebrow="BUILT FOR THE WORK" description="Training tops, pants, jackets and pre-match layers. The catalog is ready for licensed inventory by club, season, fit and size." items={products.filter((product) => product.kitType === "Training" || product.category === "Training")} query={await searchParams} accent="#343c46" />; }

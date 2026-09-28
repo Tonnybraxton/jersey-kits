@@ -1,0 +1,9 @@
+import { ProductAdminForm } from "@/features/admin/components/product-admin";
+import { db } from "@/server/db/client";
+import { formatMoney } from "@/shared/lib/utils";
+
+export default async function AdminProductsPage() {
+  const databaseConfigured = Boolean(process.env.DATABASE_URL);
+  const products = databaseConfigured ? await db.product.findMany({ where: { deletedAt: null }, select: { id: true, name: true, skuRoot: true, basePrice: true, currency: true, status: true, updatedAt: true }, orderBy: { updatedAt: "desc" }, take: 100 }) : [];
+  return <div className="py-6"><div className="mb-8"><p className="mb-3 text-xs font-black text-muted">CATALOG</p><h1 className="font-display text-balance text-5xl">Products</h1><p className="mt-3 text-sm text-muted">Create, classify and price catalog records. Variants and inventory stay separate normalized records.</p></div><div className="grid gap-6 xl:grid-cols-[1fr_22rem]"><div className="overflow-hidden rounded-2xl border border-line"><div className="grid grid-cols-[1fr_7rem_7rem] gap-3 bg-paper p-4 text-xs font-bold"><span>Product</span><span>Status</span><span className="text-right">Price</span></div>{products.length ? products.map((product) => <div key={product.id} className="grid grid-cols-[1fr_7rem_7rem] gap-3 border-t border-line p-4 text-sm"><div className="min-w-0"><p className="truncate font-bold">{product.name}</p><p className="mt-1 text-xs text-muted">{product.skuRoot}</p></div><span className="text-xs font-bold">{product.status}</span><span className="text-right text-xs font-bold tabular-nums">{formatMoney(Number(product.basePrice), product.currency)}</span></div>) : <div className="p-10 text-center"><p className="font-bold">No database products yet</p><p className="mt-2 text-xs text-muted">Run the seed or create the first product after PostgreSQL is configured.</p></div>}</div><ProductAdminForm databaseConfigured={databaseConfigured} /></div></div>;
+}

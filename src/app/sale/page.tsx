@@ -1,0 +1,3 @@
+import { CatalogPage, type CatalogQuery } from "@/features/catalog/components/catalog-page";
+import { listCatalogProducts } from "@/server/repositories/catalog";
+export default async function SalePage({ searchParams }: { searchParams: Promise<CatalogQuery> }) { const products = await listCatalogProducts(); const items = products.filter((product) => product.salePrice || product.season === "2025/26"); return <CatalogPage title="Previous season & sale" eyebrow="2025/26 / COLLECTOR / LAST SIZES" description="Previous-season shirts and considered markdowns. Prices reflect configured product data, never artificial countdown pressure." items={items} query={await searchParams} />; }

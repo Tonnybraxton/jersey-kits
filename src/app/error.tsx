@@ -1,0 +1,3 @@
+"use client";
+import { Button } from "@/shared/components/ui/button";
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) { return <div className="container-shell flex min-h-[38rem] flex-col items-center justify-center py-16 text-center"><p className="font-display text-[8rem] leading-none text-line">500</p><h1 className="font-display text-balance text-4xl">We dropped the ball.</h1><p className="mt-3 max-w-sm text-pretty text-sm leading-6 text-muted">Something unexpected happened. No technical details have been exposed.</p><Button onClick={reset} className="mt-6">Try again</Button></div>; }

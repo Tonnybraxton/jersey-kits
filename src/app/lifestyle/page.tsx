@@ -1,0 +1,3 @@
+import { CatalogPage, type CatalogQuery } from "@/features/catalog/components/catalog-page";
+import { listCatalogProducts } from "@/server/repositories/catalog";
+export default async function LifestylePage({ searchParams }: { searchParams: Promise<CatalogQuery> }) { const products = await listCatalogProducts(); return <CatalogPage title="Football lifestyle" eyebrow="BEYOND THE 90" description="Training layers, heritage silhouettes and club style built for the everyday rotation." items={products.filter((product) => product.category === "Lifestyle" || product.audience === "Unisex")} query={await searchParams} accent="#2f453d" />; }

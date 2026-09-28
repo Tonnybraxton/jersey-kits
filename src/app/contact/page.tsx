@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { ContentBlock, ContentPage } from "@/shared/components/content-page";
+export const metadata: Metadata = { title: "Contact support" };
+export default function ContactPage() { return <ContentPage eyebrow="WE'RE HERE TO HELP" title="Talk football with a human." intro="Support channels are deployment settings, so the store owner can publish only real, monitored contact details."><ContentBlock title="Email">{process.env.SUPPORT_EMAIL ?? "Support email is not configured yet."}</ContentBlock><ContentBlock title="Phone">{process.env.SUPPORT_PHONE ?? "Support phone is not configured yet."}</ContentBlock><ContentBlock title="WhatsApp">{process.env.WHATSAPP_SUPPORT_NUMBER ?? "WhatsApp support is not configured yet."}</ContentBlock><ContentBlock title="Have your order ready">Include your Jersey Kits order number, email address and the product or size you need help with.</ContentBlock></ContentPage>; }

@@ -1,0 +1,3 @@
+import { CatalogPage, type CatalogQuery } from "@/features/catalog/components/catalog-page";
+import { listCatalogProducts } from "@/server/repositories/catalog";
+export default async function WomenPage({ searchParams }: { searchParams: Promise<CatalogQuery> }) { const products = await listCatalogProducts(); return <CatalogPage title="Women's football" eyebrow="WOMEN'S FIT / TRAINING / LIFESTYLE" description="A dedicated women's football collection, ready for team-specific products and fit data as licensed inventory is supplied." items={products.filter((product) => product.audience === "Women" || product.audience === "Unisex")} query={await searchParams} accent="#7a3f34" />; }

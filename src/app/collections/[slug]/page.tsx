@@ -1,0 +1,4 @@
+import { CatalogPage, type CatalogQuery } from "@/features/catalog/components/catalog-page";
+import { titleFromSlug } from "@/shared/lib/utils";
+import { listCatalogProducts } from "@/server/repositories/catalog";
+export default async function CollectionPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<CatalogQuery> }) { const { slug } = await params; const title = titleFromSlug(slug); const products = await listCatalogProducts(); const items = slug === "2026-27" ? products.filter((product) => product.season === "2026/27") : slug === "2025-26" ? products.filter((product) => product.season === "2025/26") : products; return <CatalogPage title={title} eyebrow="CURATED COLLECTION" description={`${title} products organized through a reusable, database-backed collection route.`} items={items} query={await searchParams} />; }

@@ -1,0 +1,3 @@
+import { CatalogPage, type CatalogQuery } from "@/features/catalog/components/catalog-page";
+import { listCatalogProducts } from "@/server/repositories/catalog";
+export default async function AccessoriesPage({ searchParams }: { searchParams: Promise<CatalogQuery> }) { const products = await listCatalogProducts(); return <CatalogPage title="Accessories" eyebrow="MATCHDAY ESSENTIALS" description="Scarves, caps, bags, footballs and gifts organized by club, league and age group." items={products.filter((product) => product.category === "Accessories")} query={await searchParams} accent="#2b4e5d" />; }
